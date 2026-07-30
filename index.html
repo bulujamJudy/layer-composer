@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transparent Layer Composer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="layer-panel" aria-label="Layer controls">
+        <div class="brand-block">
+          <p class="kicker">Layer Composer</p>
+          <h1>Layer stack</h1>
+        </div>
+
+        <section class="base-card" aria-label="Locked base image">
+          <div class="base-thumb">
+            <img src="./assets/base-painting.png" alt="" />
+          </div>
+          <div>
+            <span>Base painting</span>
+            <strong>Always visible</strong>
+          </div>
+        </section>
+
+        <section class="view-toggle" aria-label="Preview mode">
+          <span>Preview mode</span>
+          <div class="segmented-control" role="group" aria-label="Preview mode">
+            <button class="mode-button is-active" type="button" data-mode="layer-check">
+              Layer check
+            </button>
+            <button class="mode-button" type="button" data-mode="merged">Merged view</button>
+          </div>
+        </section>
+
+        <section class="layer-list" aria-label="Selectable transparent layers">
+          <div class="section-title">
+            <span>Glass layers</span>
+            <output id="selected-count">0 selected</output>
+          </div>
+          <div id="layer-controls"></div>
+        </section>
+
+        <div class="panel-actions">
+          <button class="command-button" id="select-all" type="button">Select all</button>
+          <button class="command-button ghost" id="clear-all" type="button">Clear</button>
+        </div>
+      </aside>
+
+      <section class="preview-stage" aria-label="Merged artwork preview">
+        <div class="sunbeam"></div>
+        <div class="tabletop">
+          <div class="table-shadow"></div>
+          <div class="scene" id="scene">
+            <div class="art-stack">
+              <figure class="painting-board">
+                <img src="./assets/base-painting.png" alt="Oil painting base artwork" />
+              </figure>
+              <div class="slides" id="slides"></div>
+            </div>
+          </div>
+          <div class="depth-gauge" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
